@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINT TECH | 이메일 생성기</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #f4f7f6; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+        .app-box { background: white; width: 90%; max-width: 400px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        header { color: #ba68c8; font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; }
+        
+        .result-area { background: #f8f9fa; border: 2px dashed #ba68c8; padding: 20px; border-radius: 12px; margin: 20px 0; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+        #generatedEmail { font-size: 1.1rem; font-weight: bold; color: #333; word-break: break-all; }
+        
+        .btn { background: #ba68c8; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn:active { background: #7b1fa2; transform: scale(0.98); }
+        
+        .guide { font-size: 0.85rem; color: #666; margin-top: 20px; line-height: 1.5; }
+        .copy-btn { margin-top: 10px; background: #333; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-size: 0.8rem; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="app-box">
+    <header>MINT TECH MAIL GENERATOR</header>
+    <div style="font-size: 0.9rem; color: #888;">비즈니스용 공식 주소 조합</div>
+    
+    <div class="result-area">
+        <div id="generatedEmail">아이디를 생성해주세요</div>
+    </div>
+
+    <button class="btn" onclick="generateEmail()">랜덤 주소 생성</button>
+    <button class="copy-btn" onclick="copyToClipboard()">주소 복사하기</button>
+
+    <div class="guide">
+        💡 <b>닥토 대표님의 팁:</b><br>
+        생성된 주소를 복사한 뒤, 구글 비즈니스 설정에서 이 주소로 실제 메일을 개설하세요!
+    </div>
+</div>
+
+<script>
+    function generateEmail() {
+        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        const prefixes = ['ceo', 'admin', 'official', 'dev', 'mint', 'dt'];
+        let result = prefixes[Math.floor(Math.random() * prefixes.length)] + '.';
+        
+        // 랜덤 문자열 8자리 추가
+        for (let i = 0; i < 8; i++) {
+            result += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        
+        document.getElementById('generatedEmail').innerText = result + "@gmail.com";
+    }
+
+    function copyToClipboard() {
+        const email = document.getElementById('generatedEmail').innerText;
+        if(email === "아이디를 생성해주세요") return;
+        
+        navigator.clipboard.writeText(email).then(() => {
+            alert("복사 완료! 이제 구글로 가서 비즈니스 메일을 만드세요.");
+        });
+    }
+</script>
+
+</body>
+</html>
+
